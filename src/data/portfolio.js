@@ -5,17 +5,18 @@ const asset = (path) =>
   `${import.meta.env.BASE_URL}${encodeURI(path.replace(/^\/+/, ''))}`;
 
 export const profile = {
-  name: 'Aniket Gawai',
-  shortName: 'Aniket',
+  name: 'Aniket Arjun Gawai',
+  shortName: 'Aniket Arjun Gawai',
   initials: 'AG',
   roles: [
     'Software Engineer',
     'Full Stack Developer',
+    'MD at Aniket Sainik School',
     'Java & Spring Boot Dev',
     'Problem Solver (200+ LC)',
   ],
   headline:
-    'B.Tech Computer Science student at VIT Bhopal building reliable backend systems, REST APIs, and AI-powered applications.',
+    'B.Tech Computer Science student at VIT Bhopal & MD at Aniket Sainik School — building reliable backend systems, REST APIs, and AI-powered applications.',
   location: 'Bhopal, Madhya Pradesh, India',
   availability: 'Open to Internships & SWE Roles (On-site / Hybrid)',
   email: 'aniketgawai0502@gmail.com',

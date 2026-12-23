@@ -15,25 +15,10 @@ import {
 import { profile } from '../data/portfolio';
 import { EASE_SMOOTH } from './MotionPrimitives';
 
-const FLOATING_BADGES = [
-  {
-    icon: Code2,
-    label: 'Java · Spring Boot',
-    className: '-left-4 sm:-left-10 top-10',
-    delay: 0,
-  },
-  {
-    icon: Database,
-    label: 'MongoDB · SQL · Redis',
-    className: '-right-3 sm:-right-8 bottom-16',
-    delay: 1.5,
-  },
-  {
-    icon: Cloud,
-    label: 'AWS · Docker · Git',
-    className: 'left-4 sm:-left-6 -bottom-4',
-    delay: 0.8,
-  },
+const TECH_PILLS = [
+  { icon: Code2, label: 'Java · Spring Boot', delay: 0 },
+  { icon: Database, label: 'MongoDB · SQL · Redis', delay: 0.8 },
+  { icon: Cloud, label: 'AWS · Docker · Git', delay: 1.6 },
 ];
 
 export default function Hero() {
@@ -80,11 +65,22 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.08, ease: EASE_SMOOTH }}
-            className="mt-6 text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl"
+            className="mt-6 text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl leading-[1.1]"
           >
             Hi, I&apos;m{' '}
             <span className="text-gradient">{profile.name}</span>
           </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12, ease: EASE_SMOOTH }}
+            className="mt-3 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300"
+          >
+            MD at Aniket Sainik School
+            <span className="mx-2 text-slate-400 dark:text-slate-600">·</span>
+            B.Tech CSE, VIT Bhopal
+          </motion.p>
 
           {/* Rotating role line */}
           <motion.div
@@ -195,43 +191,50 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right portrait with subtle animated frame & floating tech pills */}
+        {/* Right portrait with clean, unobstructed framing & non-overlapping tech pills */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.18, ease: EASE_SMOOTH }}
-          className="lg:col-span-5 flex justify-center"
+          className="lg:col-span-5 flex flex-col items-center"
         >
-          <div className="relative">
+          <div className="relative w-72 sm:w-80">
             {/* Soft outer glow */}
             <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-sky-500/30 via-blue-600/10 to-indigo-500/30 blur-2xl" />
 
-            {/* Portrait frame */}
-            <div className="relative h-72 w-72 sm:h-80 sm:w-80 overflow-hidden rounded-[2rem] border border-slate-200/80 dark:border-slate-700/70 bg-slate-200 dark:bg-slate-800 shadow-2xl">
-              <img
-                src={profile.photo}
-                alt={profile.name}
-                className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/60 to-transparent" />
-              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white/90">
-                <span className="font-medium">VIT Bhopal · CSE</span>
-                <span className="font-mono text-sky-300">8.52 CGPA</span>
+            {/* Portrait card */}
+            <div className="relative overflow-hidden rounded-[2rem] border border-slate-200/80 dark:border-slate-700/70 bg-white dark:bg-[#111827] shadow-2xl">
+              <div className="h-72 w-full sm:h-80 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img
+                  src={profile.photo}
+                  alt={profile.name}
+                  className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                />
+              </div>
+              <div className="flex items-center justify-between border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0F172A]/95 px-5 py-3 text-xs">
+                <span className="font-semibold text-slate-800 dark:text-slate-100">
+                  VIT Bhopal · CSE
+                </span>
+                <span className="font-mono font-semibold text-sky-600 dark:text-sky-400">
+                  8.52 CGPA
+                </span>
               </div>
             </div>
+          </div>
 
-            {/* Subtle floating badges */}
-            {FLOATING_BADGES.map(({ icon: Icon, label, className, delay }) => (
+          {/* Non-overlapping gently floating tech pills below portrait */}
+          <div className="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-2 max-w-sm">
+            {TECH_PILLS.map(({ icon: Icon, label, delay }) => (
               <motion.div
                 key={label}
-                animate={{ y: [0, -7, 0] }}
+                animate={{ y: [0, -4, 0] }}
                 transition={{
-                  duration: 5,
+                  duration: 4.5,
                   repeat: Infinity,
                   ease: 'easeInOut',
                   delay,
                 }}
-                className={`hidden sm:flex absolute ${className} items-center gap-2 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-white/90 dark:bg-[#111827]/90 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 shadow-lg backdrop-blur-md`}
+                className="flex items-center gap-1.5 rounded-full border border-slate-200/80 dark:border-slate-700/80 bg-white/90 dark:bg-[#111827]/90 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 shadow-md backdrop-blur-md"
               >
                 <Icon className="h-3.5 w-3.5 text-sky-500" />
                 {label}
